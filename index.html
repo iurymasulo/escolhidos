@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escolhidos Page</title>
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+      .apresentacao {
+      padding: 50px 20px;
+      background-color: #024ba5;
+      text-align: center;
+    }
+
+      * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+      .typewriter-text {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      display: inline-block;
+      overflow: hidden;
+      border-right: 2px;
+      animation: piscaCursor 0.8s steps(2) infinite;
+      color: #bae6ff; /* estilo terminal (verde neon) */
+      background-color: #024ba5; /* fundo escuro como o VS Code */
+      padding: 1rem;
+      border-radius: 10px;
+      max-width: 90%;
+    }
+
+    body {
+      background: linear-gradient(to bottom,  #024ba5, #024ba5,  #024ba5, #002e67, #002e67);
+      color: #0a3d62;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Barra fixa no topo */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #00295c;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 15px 30px;
+      z-index: 1000;
+    }
+
+    header nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 1rem;
+      transition: color 0.3s;
+    }
+
+    header nav a:hover {
+      color: #74b9ff;
+    }
+
+    /* Conteúdo principal */
+    main {
+      margin-top: 40px; /* espaço por causa do header fixo */
+      text-align: center;
+      padding: 20px;
+      width: 100%;
+    }
+
+    .logo {
+      max-width: 200px;
+      width: 100%;
+      height: auto;
+      border-radius: 100px;
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 2rem;
+      color: #fff;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      header {
+        justify-content: center;
+      }
+
+      header nav a {
+        margin-left: 15px;
+        font-size: 0.9rem;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        max-width: 150px;
+      }
+
+      h1 {
+        font-size: 1.2rem;
+      }
+    }
+   
+      p {
+     color: #bae6ff;
+     font-size: 12px;
+     margin-top: 1rem;
+   }
+
+  .carrossel-container {
+  max-width: 700px; /* reduzido */
+  margin: 40px auto;
+  overflow: hidden;
+  position: relative;
+  padding: 10px;
+  background: linear-gradient(to bottom, #203a43, #356377, #0d1b2a);
+  border-radius: 30px;
+}
+
+.carrossel-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.carrossel {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  width: 100%;
+  overflow: hidden;
+}
+
+    .slide {
+  display: none;
+  flex: 1 0 100%;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.slide.active {
+  display: flex;
+}
+
+.slide img {
+  width: 60%; /* menor */
+  max-height: 280px; /* menor */
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+   .descricao {
+  width: 60%;
+  font-size: 0.95rem;
+}
+
+.descricao h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.nav {
+  background-color: transparent;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 10px;
+  color: #fff;
+}
+
+.nav:hover {
+  color: #6cf2ff;
+}
+
+/* Responsividade mantendo a imagem e a descrição lado a lado */
+@media (max-width: 768px) {
+  .slide {
+    flex-direction: row; /* força lado a lado mesmo em telas pequenas */
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .slide img {
+    width: 50%; /* ajusta pra telas menores */
+    max-height: 200px;
+  }
+
+  .descricao {
+    width: 50%;
+    font-size: 0.9rem;
+    text-align: left;
+  }
+}
+
+ .carousel {
+    position: relative;
+    width: 90%;
+    max-width: 500px; /* controla a largura máxima do carrossel */
+    height: 300px;    /* controla a altura */
+    margin: 40px auto;
+    overflow: hidden;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+
+ .carousel img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* mantém as imagens no mesmo tamanho, cortando o excesso */
+    display: none;
+    border-radius: 30px;
+  }
+
+  .carousel img.active {
+    display: block;
+  }
+
+   :root{
+    --icon-size: 2.4rem; /* tamanho base do ícone */
+    --touch-min: 44px;   /* dimensão mínima do alvo (W3C recomenda ~44px) */
+    --accent: #fff;   /* cor dos ícones (mude à vontade) */
+    --accent-hover: #0cc0df;
+  }
+
+  /* Footer (final da página) */
+  .contact-footer{
+    width: 100%;
+    padding: 1rem 1.25rem;
+    display: flex;
+    justify-content: center; /* centraliza os ícones */
+    background: transparent; /* se quiser cor, altere aqui */
+    box-sizing: border-box;
+    margin-bottom: 3rem;
+  }
+
+  .contact-inner{
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  /* Links dos ícones */
+  .icon-link{
+    display: inline-grid;
+    place-items: center;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform .15s ease, background-color .12s ease;
+    color: var(--accent);
+    outline: none;
+  }
+
+  /* Tamanho do SVG em relação ao --icon-size */
+  .icon-svg{
+    width: var(--icon-size);
+    height: var(--icon-size);
+    display: block;
+  }
+
+  /* Hover/touch/focus states */
+  .icon-link:hover,
+  .icon-link:focus{
+    transform: translateY(-3px) scale(1.05);
+    color: var(--accent-hover);
+    background: rgba(0,0,0,0.03);
+  }
+
+  .icon-link:active{
+    transform: translateY(0) scale(.99);
+  }
+
+  /* Acessibilidade: foco visível */
+  .icon-link:focus{
+    box-shadow: 0 0 0 3px rgba(200,123,180,0.18);
+  }
+
+  /* Responsividade: ajusta o tamanho dos ícones para telas pequenas/grandes */
+  @media (max-width: 420px){
+    :root{ --icon-size: 2rem; }
+  }
+  @media (min-width: 900px){
+    :root{ --icon-size: 2.6rem; }
+  }
+
+  </style>
+</head>
+
+<body>
+
+     <section class="apresentacao">
+    <div class="container">
+    <h1 class="typewriter-text" id="apresentacao-texto"></h1>
+   </div>
+</section>
+
+
+  <!-- Barra fixa -->
+  <header>
+    <nav>
+      <a href="https://www.instagram.com/escolhidos.fc1/" target="_blank">Instagram</a>
+      <a href="https://wa.me/5547996216653" target="_blank">WhatsApp</a>
+    </nav>
+  </header>
+
+  <!-- Conteúdo central -->
+  <main>
+    <img src="newlogo.png" alt="Logo" class="logo">
+    <h1><strong>ESCOLHIDOS  FC<strong></h1>
+    <p>Desde 2024</p>
+    <p>Para informações ou Amistosos, entre em contato ⬇</p>
+     </main>
+
+  <div class="carousel">
+    <img src="escudo.png" class="active">
+    <img src="family.png">
+    <img src="kvsn.png">
+    <img src="italo.png">
+    <img src="boot.png">
+    <img src="igor.png">
+    <img src="fbn.png">
+    <img src="adriel.png">
+    <img src="flag.png">
+  </div>
+
+   <footer class="contact-footer">
+  <div class="contact-inner" role="navigation" aria-label="Redes sociais">    
+    <!-- Instagram -->
+    <a
+      class="icon-link"
+      href="https://www.instagram.com/escolhidos.fc1/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Abrir Instagram (abre em nova aba)"
+      title="Instagram"
+    >
+      <!-- SVG Instagram (inline, escalável) -->
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon-svg">
+        <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>
+      </svg>
+    </a>
+
+    <!-- WhatsApp -->
+<a
+  class="icon-link"
+  href="https://wa.me/5547996216653?"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Abrir WhatsApp (abre em nova aba)"
+  title="WhatsApp"
+>
+  <!-- SVG WhatsApp oficial -->
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" class="icon-svg">
+    <path fill="currentColor" d="M16 .6C7.5.6.6 7.5.6 16c0 2.8.7 5.4 2 7.8L.7 31.4l7.8-2c2.3 1.3 5 2 7.8 2 8.5 0 15.4-6.9 15.4-15.4S24.5.6 16 .6zm0 27.8c-2.5 0-4.8-.7-6.8-2l-.5-.3-4.6 1.2 1.2-4.6-.3-.5c-1.3-2.1-2-4.4-2-6.8 0-7.1 5.8-12.8 12.8-12.8S28.8 8.9 28.8 16 23.1 28.4 16 28.4zm7.1-9.4c-.4-.2-2.3-1.1-2.7-1.2-.4-.2-.7-.2-1 .2-.3.4-1 .9-1.2 1.1-.2.2-.4.3-.8.1s-1.5-.6-2.9-1.9c-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.6.2-.2.3-.3.4-.6.1-.2 0-.5 0-.7 0-.2-.9-2.2-1.2-3s-.6-.7-1-.7h-.9c-.3 0-.7.1-1.1.5s-1.4 1.4-1.4 3.3 1.5 3.9 1.7 4.2c.2.3 3 4.6 7.3 6.5 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.6.2.8-.1 2.3-1 2.6-2 .3-1 .3-1.8.2-2-.2-.1-.4-.2-.8-.4z"/>
+  </svg>
+</a>
+  </div>
+</footer>
+
+   <script>
+    const images = document.querySelectorAll('.carousel img');
+    let index = 0;
+
+    setInterval(() => {
+      images[index].classList.remove('active'); // esconde a atual
+      index = (index + 1) % images.length;     // avança
+      images[index].classList.add('active');   // mostra a próxima
+    }, 2000); // tempo de troca = 1 segundo
+  </script>
+
+  <script>
+     document.querySelectorAll('.icon-link').forEach(link => {
+    link.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        link.click();
+      }
+    });
+  });
+</script>
+
+<script>
+  const texto = `F A M Í L I A   E S C O L H I D O S   🦅`;
+
+  const elemento = document.getElementById("apresentacao-texto");
+  let i = 0;
+  let apagando = false;
+
+  function digitar() {
+    if (!apagando && i <= texto.length) {
+      elemento.textContent = texto.substring(0, i);
+      i++;
+      setTimeout(digitar, 40); // velocidade da digitação
+    } else if (!apagando && i > texto.length) {
+      setTimeout(() => {
+        apagando = true;
+        digitar();
+      }, 2000); // espera 2s antes de apagar
+    } else if (apagando && i >= 0) {
+      elemento.textContent = texto.substring(0, i);
+      i--;
+      setTimeout(digitar, 20); // velocidade de apagar
+    } else {
+      apagando = false;
+      setTimeout(digitar, 1000); // espera 1s antes de recomeçar
+    }
+  }
+
+  digitar();
+</script>
+</body>
+</html>
